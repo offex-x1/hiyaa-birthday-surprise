@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fff8f2" />
+    <meta
+      name="description"
+      content="A tiny birthday surprise for Hiyaa, made with love by adi."
+    />
+    <title>Happy Birthday, Hiyaa!!</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="site-noise" aria-hidden="true"></div>
+
+    <header class="hero" id="top">
+      <nav class="topbar page-shell" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="Back to the top">
+          <span class="brand-spark">✦</span>
+          <span>for hiyaa</span>
+        </a>
+        <span class="topbar-note">a little love note from adi</span>
+      </nav>
+
+      <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+      <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+      <div class="hero-doodle doodle-star" aria-hidden="true">✦</div>
+      <div class="hero-doodle doodle-heart" aria-hidden="true">♡</div>
+
+      <div class="hero-inner page-shell">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> today is your day <span class="eyebrow-dot"></span></p>
+          <h1>Happy Birthday,<br /><em>hiyaa!!</em></h1>
+          <p class="hero-subtitle">To my favourite human, unpaid therapist, and partner in crime.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" id="surprise-button" type="button">
+              <span>Open Your Surprise</span>
+              <span class="button-arrow" aria-hidden="true">↘</span>
+            </button>
+            <span class="level-pill"><span class="pill-star">✦</span> Level 17 Unlocked</span>
+          </div>
+          <p class="hero-signoff">scroll for the very important stuff <span aria-hidden="true">↓</span></p>
+        </div>
+
+        <div class="hero-art reveal reveal-delay" aria-label="A hand-drawn birthday present illustration" role="img">
+          <div class="hero-sun"></div>
+          <div class="hero-card-shadow"></div>
+          <div class="hero-card">
+            <div class="hero-card-tape"></div>
+            <div class="hero-card-topline"><span>birthday memo</span><span>№ 17</span></div>
+            <div class="hero-card-squiggle">you are<br /><strong>magic</strong></div>
+            <div class="hero-card-sticker">♡</div>
+            <div class="hero-card-footer">keep shining, birthday girl</div>
+          </div>
+          <div class="hero-flower flower-left"><span></span></div>
+          <div class="hero-flower flower-right"><span></span></div>
+          <span class="hero-art-caption">a small internet corner<br />reserved just for you</span>
+        </div>
+      </div>
+      <div class="hero-bottom-wave" aria-hidden="true"></div>
+    </header>
+
+    <main>
+      <section class="section cake-section page-shell" id="cake-section">
+        <div class="section-intro reveal">
+          <p class="section-kicker">01 / make a wish</p>
+          <h2>The cake is cute,<br /><em>but you are cuter.</em></h2>
+          <p>Take a deep breath, make the wish you have been keeping to yourself, then blow right into your microphone.</p>
+        </div>
+
+        <div class="cake-layout">
+          <div class="cake-stage reveal">
+            <div class="cake-sparkle sparkle-one" aria-hidden="true">✦</div>
+            <div class="cake-sparkle sparkle-two" aria-hidden="true">✧</div>
+            <div class="cake-plate"></div>
+            <div class="cake-illustration" role="img" aria-label="A pink birthday cake with five lit candles">
+              <div class="candle candle-one"><span class="flame"></span></div>
+              <div class="candle candle-two"><span class="flame"></span></div>
+              <div class="candle candle-three"><span class="flame"></span></div>
+              <div class="candle candle-four"><span class="flame"></span></div>
+              <div class="candle candle-five"><span class="flame"></span></div>
+              <div class="cake-top">
+                <span class="icing-drip drip-one"></span>
+                <span class="icing-drip drip-two"></span>
+                <span class="icing-drip drip-three"></span>
+                <span class="icing-drip drip-four"></span>
+                <span class="cake-berry berry-one"></span>
+                <span class="cake-berry berry-two"></span>
+                <span class="cake-berry berry-three"></span>
+              </div>
+              <div class="cake-middle"><span class="cake-ribbon"></span></div>
+              <div class="cake-bottom"><span class="cake-highlight"></span></div>
+            </div>
+            <p class="cake-note">five candles for five-star human energy</p>
+          </div>
+
+          <div class="wish-panel reveal reveal-delay">
+            <div class="tiny-label"><span class="tiny-label-line"></span> candle ritual <span class="tiny-label-line"></span></div>
+            <div class="wish-icon" aria-hidden="true">✺</div>
+            <h3>Your wish is<br /><em>worth the breath.</em></h3>
+            <p id="mic-status">Tap the button, allow microphone access, and blow toward your screen until the flames go out.</p>
+            <button class="button button-dark" id="wish-button" type="button">
+              <span class="mic-icon" aria-hidden="true">◉</span>
+              <span id="wish-button-label">Make a Wish &amp; Blow Out Candles</span>
+            </button>
+            <button class="text-button hidden" id="tap-extinguish" type="button">Can’t use a mic? Tap to finish the wish →</button>
+            <div class="wish-success" id="wish-success" aria-live="polite">
+              <span class="success-sparkle" aria-hidden="true">✦</span>
+              <p>May all your wishes come true this year!</p>
+              <span class="success-sparkle" aria-hidden="true">✦</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section memory-section" id="memories">
+        <div class="page-shell">
+          <div class="section-intro section-intro-wide reveal">
+            <div>
+              <p class="section-kicker">02 / the archive</p>
+              <h2>Evidence that<br /><em>we are iconic.</em></h2>
+            </div>
+            <p class="intro-aside">Six tiny frames for six thousand memories. Replace the colour-block placeholders with our photos whenever you are ready.</p>
+          </div>
+
+          <div class="polaroid-grid">
+            <!-- Replace each .memory-art block with an <img> when you have photos. -->
+            <article class="polaroid polaroid-a reveal">
+              <div class="memory-art art-pink"><span class="memory-emoji">✿</span><span class="memory-art-label">photo<br />placeholder</span></div>
+              <p class="polaroid-caption" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="true" aria-label="Editable caption for memory one">the beginning of our lore</p>
+              <span class="polaroid-number">01</span>
+            </article>
+            <article class="polaroid polaroid-b reveal reveal-delay-short">
+              <div class="memory-art art-lavender"><span class="memory-emoji">☼</span><span class="memory-art-label">photo<br />placeholder</span></div>
+              <p class="polaroid-caption" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="true" aria-label="Editable caption for memory two">main character behaviour</p>
+              <span class="polaroid-number">02</span>
+            </article>
+            <article class="polaroid polaroid-c reveal reveal-delay">
+              <div class="memory-art art-yellow"><span class="memory-emoji">♡</span><span class="memory-art-label">photo<br />placeholder</span></div>
+              <p class="polaroid-caption" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="true" aria-label="Editable caption for memory three">we laughed for 45 minutes</p>
+              <span class="polaroid-number">03</span>
+            </article>
+            <article class="polaroid polaroid-d reveal">
+              <div class="memory-art art-cream"><span class="memory-emoji">✦</span><span class="memory-art-label">photo<br />placeholder</span></div>
+              <p class="polaroid-caption" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="true" aria-label="Editable caption for memory four">proof we clean up nicely</p>
+              <span class="polaroid-number">04</span>
+            </article>
+            <article class="polaroid polaroid-e reveal reveal-delay-short">
+              <div class="memory-art art-coral"><span class="memory-emoji">☻</span><span class="memory-art-label">photo<br />placeholder</span></div>
+              <p class="polaroid-caption" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="true" aria-label="Editable caption for memory five">zero context, maximum joy</p>
+              <span class="polaroid-number">05</span>
+            </article>
+            <article class="polaroid polaroid-f reveal reveal-delay">
+              <div class="memory-art art-blue"><span class="memory-emoji">✧</span><span class="memory-art-label">photo<br />placeholder</span></div>
+              <p class="polaroid-caption" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="true" aria-label="Editable caption for memory six">same weird, different day</p>
+              <span class="polaroid-number">06</span>
+            </article>
+          </div>
+          <p class="edit-hint reveal">p.s. click any caption to make it yours <span aria-hidden="true">↗</span></p>
+        </div>
+      </section>
+
+      <section class="section cards-section page-shell" id="best-things">
+        <div class="section-intro reveal">
+          <p class="section-kicker">03 / a very biased list</p>
+          <h2>Why you’re<br /><em>the best.</em></h2>
+          <p>Tap a card. I have receipts.</p>
+        </div>
+
+        <div class="flip-grid">
+          <button class="flip-card reveal" type="button" aria-label="Flip card: Elite Advice" aria-pressed="false">
+            <span class="flip-card-inner">
+              <span class="flip-card-face flip-front"><span class="flip-number">01</span><strong>Elite Advice</strong><span class="flip-hint">tap to reveal ↗</span></span>
+              <span class="flip-card-face flip-back"><span class="back-stamp">certified</span><strong>Your advice is 10% wisdom, 90% “be so for real” — somehow always exactly right.</strong><span class="flip-back-mark">✦</span></span>
+            </span>
+          </button>
+          <button class="flip-card reveal reveal-delay-short" type="button" aria-label="Flip card: Zero Judgment" aria-pressed="false">
+            <span class="flip-card-inner">
+              <span class="flip-card-face flip-front"><span class="flip-number">02</span><strong>Zero Judgment</strong><span class="flip-hint">tap to reveal ↗</span></span>
+              <span class="flip-card-face flip-back"><span class="back-stamp">safe zone</span><strong>There is no version of me you cannot handle. Even the embarrassing ones. Especially those.</strong><span class="flip-back-mark">♡</span></span>
+            </span>
+          </button>
+          <button class="flip-card reveal reveal-delay" type="button" aria-label="Flip card: Chaos Partner" aria-pressed="false">
+            <span class="flip-card-inner">
+              <span class="flip-card-face flip-front"><span class="flip-number">03</span><strong>Chaos Partner</strong><span class="flip-hint">tap to reveal ↗</span></span>
+              <span class="flip-card-face flip-back"><span class="back-stamp">no notes</span><strong>Somehow every terrible idea gets 10x funnier when you are standing next to me.</strong><span class="flip-back-mark">✧</span></span>
+            </span>
+          </button>
+          <button class="flip-card reveal" type="button" aria-label="Flip card: Always Shows Up" aria-pressed="false">
+            <span class="flip-card-inner">
+              <span class="flip-card-face flip-front"><span class="flip-number">04</span><strong>Always Shows Up</strong><span class="flip-hint">tap to reveal ↗</span></span>
+              <span class="flip-card-face flip-back"><span class="back-stamp">gold star</span><strong>You make presence feel like a superpower. Thank you for choosing to be here.</strong><span class="flip-back-mark">✦</span></span>
+            </span>
+          </button>
+          <button class="flip-card reveal reveal-delay-short" type="button" aria-label="Flip card: Best Taste" aria-pressed="false">
+            <span class="flip-card-inner">
+              <span class="flip-card-face flip-front"><span class="flip-number">05</span><strong>Best Taste</strong><span class="flip-hint">tap to reveal ↗</span></span>
+              <span class="flip-card-face flip-back"><span class="back-stamp">objectively</span><strong>The playlists. The outfits. The snacks. You are simply never wrong, annoyingly.</strong><span class="flip-back-mark">✿</span></span>
+            </span>
+          </button>
+          <button class="flip-card reveal reveal-delay" type="button" aria-label="Flip card: Forever Safe Space" aria-pressed="false">
+            <span class="flip-card-inner">
+              <span class="flip-card-face flip-front"><span class="flip-number">06</span><strong>Forever Safe Space</strong><span class="flip-hint">tap to reveal ↗</span></span>
+              <span class="flip-card-face flip-back"><span class="back-stamp">always</span><strong>Wherever life takes us, you will always have a home in my corner.</strong><span class="flip-back-mark">♡</span></span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section class="section letter-section" id="letter">
+        <div class="page-shell">
+          <div class="section-intro reveal letter-intro">
+            <p class="section-kicker">04 / from the heart</p>
+            <h2>One more thing<br /><em>before you go.</em></h2>
+          </div>
+          <article class="letter-card reveal reveal-delay">
+            <div class="tape tape-left" aria-hidden="true"></div>
+            <div class="tape tape-right" aria-hidden="true"></div>
+            <div class="letter-topline"><span>to: hiyaa</span><span>from: adi</span></div>
+            <div class="letter-body">
+              <p class="letter-greeting">Hiyaa,</p>
+              <p>Happy birthday to the person who makes ordinary days feel like stories worth keeping. Thank you for being my favourite place to be honest, ridiculous, and completely myself.</p>
+              <p>I hope 17 brings you the kind of joy that sneaks up on you: the perfect song at the perfect time, plans that turn into memories, and a hundred little reminders that you are loved beyond measure.</p>
+              <p>Keep being soft, hilarious, brave, and wonderfully you. I’ll be right here for every plot twist, questionable decision, and dream you decide to chase next.</p>
+              <p class="letter-signoff">Always rooting for you,<br /><span>adi <span aria-hidden="true">♡</span></span></p>
+            </div>
+            <div class="letter-postscript">P.S. you are absolutely allowed to make another wish.</div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer page-shell">
+      <div class="footer-line"></div>
+      <div class="footer-content">
+        <span class="footer-mark">✦</span>
+        <p>Made with way too much effort &amp; appreciation for Hiyaa <span aria-hidden="true">•</span> 2026</p>
+        <span class="footer-mark">✦</span>
+      </div>
+      <a class="back-to-top" href="#top">back to the top ↑</a>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
