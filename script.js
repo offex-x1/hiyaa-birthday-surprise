@@ -202,6 +202,10 @@ const initialPage = window.location.hash.match(/page-([1-4])/i)?.[1] || '1';
 setupNavigation();
 setupFlipCards();
 showPage(initialPage, false);
+window.addEventListener('load', () => {
+  const loadedPage = window.location.hash.match(/page-([1-4])/i)?.[1] || '1';
+  if (loadedPage !== document.body.dataset.page) showPage(loadedPage, false);
+});
 window.setTimeout(() => createConfetti(27, 0), 350);
 
 wishButton.addEventListener('click', requestMicrophone);
