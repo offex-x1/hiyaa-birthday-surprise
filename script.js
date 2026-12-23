@@ -1,45 +1,19 @@
-const revealItems = document.querySelectorAll('.reveal');
-const surpriseButton = document.querySelector('#surprise-button');
-const cakeSection = document.querySelector('#cake-section');
+const pageSections = [...document.querySelectorAll('.story-page')];
+const progressDots = [...document.querySelectorAll('.progress-dot')];
 const wishButton = document.querySelector('#wish-button');
 const wishButtonLabel = document.querySelector('#wish-button-label');
 const micStatus = document.querySelector('#mic-status');
 const wishSuccess = document.querySelector('#wish-success');
 const cakeIllustration = document.querySelector('.cake-illustration');
 const tapExtinguish = document.querySelector('#tap-extinguish');
-
 const confettiColors = ['#e8899e', '#cfc4df', '#f9d9a5', '#ccd5c7', '#fffdfb', '#c69552'];
 let microphoneStream;
 let audioContext;
 let animationFrame;
 let candlesAreOut = false;
 
-function showReveals() {
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-    revealItems.forEach((item) => item.classList.add('is-visible'));
-    return;
-  }
-
-  const revealObserver = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.14, rootMargin: '0px 0px -40px' },
-  );
-
-  revealItems.forEach((item) => revealObserver.observe(item));
-}
-
 function createConfetti(count = 34, sparkleCount = 0) {
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReducedMotion) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   for (let index = 0; index < count; index += 1) {
     const piece = document.createElement('span');
@@ -74,17 +48,63 @@ function createConfetti(count = 34, sparkleCount = 0) {
   }
 }
 
-function revealWish() {
-  if (candlesAreOut) return;
-  candlesAreOut = true;
-  cakeIllustration.classList.add('blown');
-  wishSuccess.classList.add('visible');
-  wishButton.disabled = true;
-  wishButtonLabel.textContent = 'Wish officially made';
-  micStatus.textContent = 'That was perfect. Keep this wish close — it is already on its way.';
-  tapExtinguish.classList.add('hidden');
-  createConfetti(24, 10);
-  stopMicrophone();
+function revealActivePage(pageNumber) {
+  const activePage = document.querySelector(`.story-page[data-page="${pageNumber}"]`);
+  if (!activePage) return;
+  activePage.querySelectorAll('.reveal').forEach((item, index) => {
+    window.setTimeout(() => item.classList.add('is-visible'), index * 55);
+  });
+}
+
+function showPage(pageNumber, updateHash = true) {
+  const target = String(pageNumber);
+  const nextPage = document.querySelector(`.story-page[data-page="${target}"]`);
+  if (!nextPage) return;
+
+  pageSections.forEach((page) => {
+    const isActive = page === nextPage;
+    page.classList.toggle('is-active', isActive);
+    page.hidden = !isActive;
+  });
+
+  progressDots.forEach((dot) => {
+    const isActive = dot.dataset.goTo === target;
+    dot.classList.toggle('is-active', isActive);
+    if (isActive) dot.setAttribute('aria-current', 'page');
+    else dot.removeAttribute('aria-current');
+  });
+
+  document.body.dataset.page = target;
+  document.documentElement.scrollTo({ top: 0, behavior: 'smooth' });
+  revealActivePage(target);
+
+  if (updateHash && window.location.hash !== `#page-${target}`) {
+    window.history.pushState({ page: target }, '', `#page-${target}`);
+  }
+
+  if (target === '4') {
+    window.setTimeout(() => createConfetti(38, 14), 480);
+  }
+}
+
+function setupNavigation() {
+  document.querySelectorAll('[data-go-to]').forEach((control) => {
+    control.addEventListener('click', () => showPage(control.dataset.goTo));
+  });
+
+  window.addEventListener('hashchange', () => {
+    const requestedPage = window.location.hash.match(/page-([1-4])/i)?.[1] || '1';
+    showPage(requestedPage, false);
+  });
+}
+
+function setupFlipCards() {
+  document.querySelectorAll('.flip-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      const isFlipped = card.classList.toggle('is-flipped');
+      card.setAttribute('aria-pressed', String(isFlipped));
+    });
+  });
 }
 
 function stopMicrophone() {
@@ -104,13 +124,25 @@ function stopMicrophone() {
   }
 }
 
+function revealWish() {
+  if (candlesAreOut) return;
+  candlesAreOut = true;
+  cakeIllustration.classList.add('blown');
+  wishSuccess.classList.add('visible');
+  wishButton.disabled = true;
+  wishButtonLabel.textContent = 'Wish officially made';
+  micStatus.textContent = 'That was perfect. Keep this wish close — it is already on its way.';
+  tapExtinguish.classList.add('hidden');
+  createConfetti(24, 10);
+  stopMicrophone();
+}
+
 function beginBlowDetection() {
   if (!audioContext || !microphoneStream) return;
 
   const analyser = audioContext.createAnalyser();
   const source = audioContext.createMediaStreamSource(microphoneStream);
   let loudFrames = 0;
-
   analyser.fftSize = 1024;
   analyser.smoothingTimeConstant = 0.76;
   const data = new Uint8Array(analyser.fftSize);
@@ -119,24 +151,19 @@ function beginBlowDetection() {
   const listen = () => {
     analyser.getByteTimeDomainData(data);
     let sum = 0;
-
     data.forEach((value) => {
       const normalized = (value - 128) / 128;
       sum += normalized * normalized;
     });
 
     const volume = Math.sqrt(sum / data.length);
-    if (volume > 0.055) {
-      loudFrames += 1;
-    } else {
-      loudFrames = Math.max(0, loudFrames - 1);
-    }
+    if (volume > 0.055) loudFrames += 1;
+    else loudFrames = Math.max(0, loudFrames - 1);
 
     if (loudFrames >= 7) {
       revealWish();
       return;
     }
-
     animationFrame = window.requestAnimationFrame(listen);
   };
 
@@ -158,11 +185,7 @@ async function requestMicrophone() {
 
   try {
     microphoneStream = await navigator.mediaDevices.getUserMedia({
-      audio: {
-        echoCancellation: true,
-        noiseSuppression: true,
-        autoGainControl: false,
-      },
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false },
     });
     audioContext = new (window.AudioContext || window.webkitAudioContext)();
     await audioContext.resume();
@@ -175,27 +198,12 @@ async function requestMicrophone() {
   }
 }
 
-surpriseButton.addEventListener('click', () => {
-  createConfetti(42, 0);
-  cakeSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-});
+const initialPage = window.location.hash.match(/page-([1-4])/i)?.[1] || '1';
+setupNavigation();
+setupFlipCards();
+showPage(initialPage, false);
+window.setTimeout(() => createConfetti(27, 0), 350);
 
 wishButton.addEventListener('click', requestMicrophone);
 tapExtinguish.addEventListener('click', revealWish);
-
-function setupFlipCards() {
-  document.querySelectorAll('.flip-card').forEach((card) => {
-    card.addEventListener('click', () => {
-      const isFlipped = card.classList.toggle('is-flipped');
-      card.setAttribute('aria-pressed', String(isFlipped));
-    });
-  });
-}
-
-window.addEventListener('load', () => {
-  showReveals();
-  window.setTimeout(() => createConfetti(27, 0), 350);
-  setupFlipCards();
-});
-
 window.addEventListener('pagehide', stopMicrophone);
