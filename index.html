@@ -1,276 +1,177 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#fff8f2" />
-    <meta name="description" content="A four-page birthday surprise for Hiyaa, made with love by adi." />
-    <title>Happy 18th, Hiyaa!!</title>
-    <link rel="stylesheet" href="styles.css?v=18" />
-  </head>
-  <body data-page="1">
-    <div class="site-noise" aria-hidden="true"></div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff8f1">
+  <meta name="description" content="A tiny birthday world made by Adi for Hiyaa.">
+  <title>Happy Birthday, Hiyaa!! ✦</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="confetti-layer" aria-hidden="true"></div>
 
-    <header class="journey-header page-shell">
-      <a class="brand" href="#page-1" aria-label="Back to the birthday welcome page">
-        <span class="brand-spark">✦</span>
-        <span>for hiyaa</span>
-      </a>
-      <div class="journey-progress" role="group" aria-label="Birthday story progress">
-        <button class="progress-dot is-active" type="button" data-go-to="1" aria-label="Go to page 1" aria-current="page">01</button>
-        <span class="progress-line" aria-hidden="true"></span>
-        <button class="progress-dot" type="button" data-go-to="2" aria-label="Go to page 2">02</button>
-        <span class="progress-line" aria-hidden="true"></span>
-        <button class="progress-dot" type="button" data-go-to="3" aria-label="Go to page 3">03</button>
-        <span class="progress-line" aria-hidden="true"></span>
-        <button class="progress-dot" type="button" data-go-to="4" aria-label="Go to page 4">04</button>
+  <header class="site-nav">
+    <a class="brand" href="#home" aria-label="Back to the birthday home page">
+      <span class="brand-mark">H</span>
+      <span>for Hiyaa, with love</span>
+    </a>
+    <span class="nav-note">a tiny birthday world ✦</span>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">A little surprise from Adi</span>
+          <h1>Happy Birthday, <em>Hiyaa!!</em></h1>
+          <p class="hero-sub">To my favourite human, unpaid therapist, and partner in crime.</p>
+          <div class="button-row">
+            <span class="badge">Level 18 Unlocked</span>
+            <button class="btn btn-primary" data-scroll="#scratch">Open Your Surprise <span aria-hidden="true">↘</span></button>
+          </div>
+        </div>
+        <div class="hero-aside reveal">
+          <div class="hero-orbit" aria-hidden="true">
+            <span class="hero-sparkle sparkle-a">✦</span>
+            <span class="hero-sparkle sparkle-b">✧</span>
+            <span class="hero-sparkle sparkle-c">✦</span>
+            <span class="hero-sticker">bestie era ✨</span>
+          </div>
+        </div>
       </div>
-      <span class="header-note">a little love note from adi</span>
-    </header>
+    </section>
 
-    <main class="journey-app">
-      <section class="story-page page-one is-active" id="page-1" data-page="1" aria-labelledby="welcome-title">
-        <div class="hero-orbit orbit-one" aria-hidden="true"></div>
-        <div class="hero-orbit orbit-two" aria-hidden="true"></div>
-        <div class="hero-doodle doodle-star" aria-hidden="true">✦</div>
-        <div class="hero-doodle doodle-heart" aria-hidden="true">♡</div>
-        <div class="page-shell hero-grid">
-          <div class="hero-copy reveal is-visible">
-            <p class="eyebrow"><span class="eyebrow-dot"></span> page 01 / today is your day <span class="eyebrow-dot"></span></p>
-            <h1 id="welcome-title">Happy Birthday,<br /><em>hiyaa!!</em></h1>
-            <p class="hero-subtitle">To my favourite human, unpaid therapist, and partner in crime.</p>
-            <div class="hero-actions">
-              <button class="button button-primary" type="button" data-go-to="2">
-                <span>Open the first door</span>
-                <span class="button-arrow" aria-hidden="true">↘</span>
-              </button>
-              <span class="level-pill"><span class="pill-star">✦</span> Level 18 Unlocked</span>
+    <section id="scratch" class="reveal">
+      <div class="section-head">
+        <span class="kicker">01 · a tiny secret</span>
+        <h2>Scratch for a birthday plot twist <span class="section-number">♡</span></h2>
+        <p>Use your finger on mobile or your mouse on desktop. There is a very important message hiding underneath all that sparkle.</p>
+      </div>
+      <div class="soft-panel scratch-layout">
+        <div class="scratch-instructions">
+          <h3>A golden little card</h3>
+          <p>Reveal at least 60% of the foil to unlock the extra birthday magic. No pressure though — the button is here if your nails need a break.</p>
+          <ul class="tip-list">
+            <li>Rub in little circles</li>
+            <li>Keep going until the card celebrates</li>
+            <li>Prepare for a very Adi message</li>
+          </ul>
+        </div>
+        <div class="scratch-card-shell">
+          <div class="scratch-card" id="scratchCard">
+            <div class="secret-copy">
+              <span class="secret-label">official birthday announcement</span>
+              <p>Plot twist: You're officially stuck with me for another year. Happy 18th, Hiyaa! Honestly, life is just way better with you in it—thanks for always having my back and being the realest one I know. Your birthday treat is on me, so pick the place and I'm there!</p>
             </div>
-            <p class="hero-signoff">four little pages. one very loved human. <span aria-hidden="true">↓</span></p>
+            <canvas id="scratchCanvas" class="scratch-canvas" aria-label="Scratch this birthday card to reveal a hidden message"></canvas>
           </div>
-
-          <div class="hero-art reveal is-visible reveal-delay" aria-label="A hand-drawn birthday memo illustration" role="img">
-            <div class="hero-sun"></div>
-            <div class="hero-card-shadow"></div>
-            <div class="hero-card">
-              <div class="hero-card-tape"></div>
-              <div class="hero-card-topline"><span>birthday memo</span><span>№ 18</span></div>
-              <div class="hero-card-squiggle">you are<br /><strong>magic</strong></div>
-              <div class="hero-card-sticker">♡</div>
-              <div class="hero-card-footer">eighteen looks good on you</div>
-            </div>
-            <div class="hero-flower flower-left"><span></span></div>
-            <div class="hero-flower flower-right"><span></span></div>
-            <span class="hero-art-caption">a small internet corner<br />reserved just for you</span>
+          <div class="scratch-foot">
+            <p id="scratchStatus" class="scratch-status">0% revealed — your turn ✨</p>
+            <button id="revealButton" class="btn btn-secondary btn-small">Reveal Automatically</button>
           </div>
         </div>
-        <div class="hero-bottom-wave" aria-hidden="true"></div>
-      </section>
+      </div>
+    </section>
 
-      <section class="story-page page-two" id="page-2" data-page="2" aria-labelledby="memories-title" hidden>
-        <div class="page-shell story-inner">
-          <div class="page-heading-row reveal">
-            <div>
-              <p class="section-kicker">page 02 / memory lane</p>
-              <h2 id="memories-title">We have made<br /><em>too much lore.</em></h2>
-            </div>
-            <p class="intro-aside">Six tiny frames for six thousand memories. Click a caption and make the archive yours.</p>
-          </div>
+    <section id="memories" class="reveal">
+      <div class="section-head">
+        <span class="kicker">02 · little memories</span>
+        <h2>Six polaroids of your main-character energy <span class="section-number">✦</span></h2>
+        <p>A scrapbook corner for the face, the fits, the chaos, and every version of you that deserves a tiny gold star.</p>
+      </div>
+      <div class="gallery-grid" aria-label="Polaroid memory gallery">
+        <article class="polaroid" style="--tilt:-3deg">
+          <span class="polaroid-tape" aria-hidden="true"></span>
+          <div class="mock-photo" style="--photo-bg:linear-gradient(145deg,#efd6cf,#c7d7da)"><span class="photo-monogram">H</span><span class="photo-glint">✦</span></div>
+          <p class="polaroid-caption">our kind of chaos ✨</p>
+        </article>
+        <article class="polaroid" style="--tilt:2.5deg">
+          <span class="polaroid-tape" aria-hidden="true"></span>
+          <div class="mock-photo" style="--photo-bg:linear-gradient(145deg,#d4c5e5,#f4d0c8)"><span class="photo-monogram">H</span><span class="photo-glint">♡</span></div>
+          <p class="polaroid-caption">main-character energy 💕</p>
+        </article>
+        <article class="polaroid" style="--tilt:-1.5deg">
+          <span class="polaroid-tape" aria-hidden="true"></span>
+          <div class="mock-photo" style="--photo-bg:linear-gradient(145deg,#efc9a8,#edbfc8)"><span class="photo-monogram">H</span><span class="photo-glint">✧</span></div>
+          <p class="polaroid-caption">too pretty, too iconic</p>
+        </article>
+        <article class="polaroid" style="--tilt:3deg">
+          <span class="polaroid-tape" aria-hidden="true"></span>
+          <div class="mock-photo" style="--photo-bg:linear-gradient(145deg,#c9dfd3,#f4e2b9)"><span class="photo-monogram">H</span><span class="photo-glint">✦</span></div>
+          <p class="polaroid-caption">a little sparkle, always</p>
+        </article>
+        <article class="polaroid" style="--tilt:-2.5deg">
+          <span class="polaroid-tape" aria-hidden="true"></span>
+          <div class="mock-photo" style="--photo-bg:linear-gradient(145deg,#f5d1bc,#d8c7e5)"><span class="photo-monogram">H</span><span class="photo-glint">♡</span></div>
+          <p class="polaroid-caption">forever my favourite face</p>
+        </article>
+        <article class="polaroid" style="--tilt:1.5deg">
+          <span class="polaroid-tape" aria-hidden="true"></span>
+          <div class="mock-photo" style="--photo-bg:linear-gradient(145deg,#d1c5e6,#f1c9ca)"><span class="photo-monogram">H</span><span class="photo-glint">✧</span></div>
+          <p class="polaroid-caption">one moment, a thousand memories</p>
+        </article>
+      </div>
+      <p class="gallery-note">These six spots are ready for your photos whenever you want to swap them in.</p>
+    </section>
 
-          <div class="polaroid-grid">
-            <article class="polaroid polaroid-a reveal">
-              <div class="memory-art art-pink"><span class="memory-emoji">✿</span><span class="memory-art-label">photo<br />placeholder</span></div>
-              <p class="polaroid-caption" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="true" aria-label="Editable caption for memory one">the beginning of our lore</p>
-              <span class="polaroid-number">01</span>
-            </article>
-            <article class="polaroid polaroid-b reveal reveal-delay-short">
-              <div class="memory-art art-lavender"><span class="memory-emoji">☼</span><span class="memory-art-label">photo<br />placeholder</span></div>
-              <p class="polaroid-caption" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="true" aria-label="Editable caption for memory two">main character behaviour</p>
-              <span class="polaroid-number">02</span>
-            </article>
-            <article class="polaroid polaroid-c reveal reveal-delay">
-              <div class="memory-art art-yellow"><span class="memory-emoji">♡</span><span class="memory-art-label">photo<br />placeholder</span></div>
-              <p class="polaroid-caption" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="true" aria-label="Editable caption for memory three">we laughed for 45 minutes</p>
-              <span class="polaroid-number">03</span>
-            </article>
-            <article class="polaroid polaroid-d reveal">
-              <div class="memory-art art-cream"><span class="memory-emoji">✦</span><span class="memory-art-label">photo<br />placeholder</span></div>
-              <p class="polaroid-caption" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="true" aria-label="Editable caption for memory four">proof we clean up nicely</p>
-              <span class="polaroid-number">04</span>
-            </article>
-            <article class="polaroid polaroid-e reveal reveal-delay-short">
-              <div class="memory-art art-coral"><span class="memory-emoji">☻</span><span class="memory-art-label">photo<br />placeholder</span></div>
-              <p class="polaroid-caption" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="true" aria-label="Editable caption for memory five">zero context, maximum joy</p>
-              <span class="polaroid-number">05</span>
-            </article>
-            <article class="polaroid polaroid-f reveal reveal-delay">
-              <div class="memory-art art-blue"><span class="memory-emoji">✧</span><span class="memory-art-label">photo<br />placeholder</span></div>
-              <p class="polaroid-caption" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="true" aria-label="Editable caption for memory six">same weird, different day</p>
-              <span class="polaroid-number">06</span>
-            </article>
-          </div>
-
-          <div class="page-footer-action reveal">
-            <p class="edit-hint">p.s. the next page has receipts <span aria-hidden="true">↗</span></p>
-            <button class="button button-outline" type="button" data-go-to="3">Keep opening <span aria-hidden="true">→</span></button>
-          </div>
+    <section id="booth" class="reveal">
+      <div class="section-head">
+        <span class="kicker">03 · birthday photo booth</span>
+        <h2>Take a cute one for Adi <span class="section-number">♡</span></h2>
+        <p>Pick a background, allow the camera, take your birthday portrait, and send the finished photo straight from your phone’s share sheet.</p>
+      </div>
+      <div class="booth-panel">
+        <div class="booth-stage" id="boothStage">
+          <video id="cameraPreview" autoplay playsinline muted></video>
+          <img id="boothResult" alt="Your birthday photo booth result">
+          <span class="booth-title">hiyaa’s birthday booth ✦</span>
+          <span class="booth-sticker">♡ ✧ ♡</span>
+          <span class="booth-watermark">FROM ADI · 2026</span>
         </div>
-      </section>
-
-      <section class="story-page page-three" id="page-3" data-page="3" aria-labelledby="best-title" hidden>
-        <div class="page-shell story-inner">
-          <div class="page-heading-row reveal">
-            <div>
-              <p class="section-kicker">page 03 / receipts</p>
-              <h2 id="best-title">Why you’re<br /><em>the best.</em></h2>
-            </div>
-            <p class="intro-aside">Tap a card for a tiny truth. Then make your birthday wish loud enough for the candles to hear.</p>
+        <div class="booth-controls">
+          <h3>Choose your mood</h3>
+          <p>Soft blush, dreamy lavender, fresh mint, or a tiny sunset moment?</p>
+          <div class="background-picker" aria-label="Choose a photo booth background">
+            <button class="bg-swatch bg-blush active" data-bg="blush" aria-label="Blush background"></button>
+            <button class="bg-swatch bg-lavender" data-bg="lavender" aria-label="Lavender background"></button>
+            <button class="bg-swatch bg-mint" data-bg="mint" aria-label="Mint background"></button>
+            <button class="bg-swatch bg-sunset" data-bg="sunset" aria-label="Sunset background"></button>
           </div>
-
-          <div class="best-layout">
-            <div class="flip-grid">
-              <button class="flip-card reveal" type="button" aria-label="Flip card: Elite Advice" aria-pressed="false">
-                <span class="flip-card-inner">
-                  <span class="flip-card-face flip-front"><span class="flip-number">01</span><strong>Elite Advice</strong><span class="flip-hint">tap to reveal ↗</span></span>
-                  <span class="flip-card-face flip-back"><span class="back-stamp">certified</span><strong>Your advice is 10% wisdom, 90% “be so for real” — somehow always exactly right.</strong><span class="flip-back-mark">✦</span></span>
-                </span>
-              </button>
-              <button class="flip-card reveal reveal-delay-short" type="button" aria-label="Flip card: Zero Judgment" aria-pressed="false">
-                <span class="flip-card-inner">
-                  <span class="flip-card-face flip-front"><span class="flip-number">02</span><strong>Zero Judgment</strong><span class="flip-hint">tap to reveal ↗</span></span>
-                  <span class="flip-card-face flip-back"><span class="back-stamp">safe zone</span><strong>There is no version of me you cannot handle. Even the embarrassing ones. Especially those.</strong><span class="flip-back-mark">♡</span></span>
-                </span>
-              </button>
-              <button class="flip-card reveal reveal-delay" type="button" aria-label="Flip card: Chaos Partner" aria-pressed="false">
-                <span class="flip-card-inner">
-                  <span class="flip-card-face flip-front"><span class="flip-number">03</span><strong>Chaos Partner</strong><span class="flip-hint">tap to reveal ↗</span></span>
-                  <span class="flip-card-face flip-back"><span class="back-stamp">no notes</span><strong>Somehow every terrible idea gets 10x funnier when you are standing next to me.</strong><span class="flip-back-mark">✧</span></span>
-                </span>
-              </button>
-              <button class="flip-card reveal" type="button" aria-label="Flip card: Always Shows Up" aria-pressed="false">
-                <span class="flip-card-inner">
-                  <span class="flip-card-face flip-front"><span class="flip-number">04</span><strong>Always Shows Up</strong><span class="flip-hint">tap to reveal ↗</span></span>
-                  <span class="flip-card-face flip-back"><span class="back-stamp">gold star</span><strong>You make presence feel like a superpower. Thank you for choosing to be here.</strong><span class="flip-back-mark">✦</span></span>
-                </span>
-              </button>
-              <button class="flip-card reveal reveal-delay-short" type="button" aria-label="Flip card: Best Taste" aria-pressed="false">
-                <span class="flip-card-inner">
-                  <span class="flip-card-face flip-front"><span class="flip-number">05</span><strong>Best Taste</strong><span class="flip-hint">tap to reveal ↗</span></span>
-                  <span class="flip-card-face flip-back"><span class="back-stamp">objectively</span><strong>The playlists. The outfits. The snacks. You are simply never wrong, annoyingly.</strong><span class="flip-back-mark">✿</span></span>
-                </span>
-              </button>
-              <button class="flip-card reveal reveal-delay" type="button" aria-label="Flip card: Forever Safe Space" aria-pressed="false">
-                <span class="flip-card-inner">
-                  <span class="flip-card-face flip-front"><span class="flip-number">06</span><strong>Forever Safe Space</strong><span class="flip-hint">tap to reveal ↗</span></span>
-                  <span class="flip-card-face flip-back"><span class="back-stamp">always</span><strong>Wherever life takes us, you will always have a home in my corner.</strong><span class="flip-back-mark">♡</span></span>
-                </span>
-              </button>
-            </div>
-
-            <aside class="wish-panel reveal reveal-delay" aria-labelledby="wish-title">
-              <div class="tiny-label"><span class="tiny-label-line"></span> wish station <span class="tiny-label-line"></span></div>
-              <div class="wish-icon" aria-hidden="true">✺</div>
-              <h3 id="wish-title">Make a wish<br /><em>for 18.</em></h3>
-              <div class="cake-stage mini-cake-stage">
-                <div class="cake-sparkle sparkle-one" aria-hidden="true">✦</div>
-                <div class="cake-sparkle sparkle-two" aria-hidden="true">✧</div>
-                <div class="cake-plate"></div>
-                <div class="cake-illustration" role="img" aria-label="A pink birthday cake with five lit candles">
-                  <div class="candle candle-one"><span class="flame"></span></div>
-                  <div class="candle candle-two"><span class="flame"></span></div>
-                  <div class="candle candle-three"><span class="flame"></span></div>
-                  <div class="candle candle-four"><span class="flame"></span></div>
-                  <div class="candle candle-five"><span class="flame"></span></div>
-                  <div class="cake-top"><span class="icing-drip drip-one"></span><span class="icing-drip drip-two"></span><span class="icing-drip drip-three"></span><span class="icing-drip drip-four"></span><span class="cake-berry berry-one"></span><span class="cake-berry berry-two"></span><span class="cake-berry berry-three"></span></div>
-                  <div class="cake-middle"><span class="cake-ribbon"></span></div>
-                  <div class="cake-bottom"><span class="cake-highlight"></span></div>
-                </div>
-              </div>
-              <p id="mic-status">Allow microphone access, then blow toward your screen until the flames go out.</p>
-              <button class="button button-dark" id="wish-button" type="button"><span class="mic-icon" aria-hidden="true">◉</span><span id="wish-button-label">Blow out the candles</span></button>
-              <button class="text-button hidden" id="tap-extinguish" type="button">Can’t use a mic? Tap to finish the wish →</button>
-              <div class="wish-success" id="wish-success" aria-live="polite"><span class="success-sparkle" aria-hidden="true">✦</span><p>May all your wishes come true this year!</p><span class="success-sparkle" aria-hidden="true">✦</span></div>
-            </aside>
+          <div class="booth-actions">
+            <button id="startCamera" class="btn btn-primary btn-small">Start Camera</button>
+            <button id="capturePhoto" class="btn btn-secondary btn-small" disabled>Take Photo</button>
+            <button id="retakePhoto" class="btn btn-secondary btn-small" hidden>Retake</button>
+            <button id="downloadPhoto" class="btn btn-secondary btn-small" hidden>Download</button>
+            <button id="sharePhoto" class="btn btn-primary btn-small" hidden>Send to Adi ↗</button>
           </div>
-
-          <div class="page-footer-action reveal">
-            <p class="edit-hint">one last page, made of sunshine <span aria-hidden="true">✦</span></p>
-            <button class="button button-outline" type="button" data-go-to="4">Open the finale <span aria-hidden="true">→</span></button>
-          </div>
+          <p id="boothStatus" class="booth-status" role="status">Start the camera when you’re ready ✨</p>
+          <div class="share-note">On mobile, “Send to Adi” opens the normal share sheet so she can send the photo through WhatsApp, Instagram, Messages, or email.</div>
         </div>
-      </section>
+      </div>
+      <canvas id="boothCanvas" hidden></canvas>
+    </section>
 
-      <section class="story-page page-four" id="page-4" data-page="4" aria-labelledby="finale-title" hidden>
-        <div class="page-shell finale-layout">
-          <div class="finale-copy reveal">
-            <p class="section-kicker">page 04 / the finale</p>
-            <h2 id="finale-title">A bouquet<br /><em>for you.</em></h2>
-            <p class="finale-lede">Because you deserve something bright, golden, and impossible not to smile at.</p>
-            <div class="letter-card">
-              <div class="tape tape-left" aria-hidden="true"></div>
-              <div class="tape tape-right" aria-hidden="true"></div>
-              <div class="letter-topline"><span>to: hiyaa</span><span>from: adi</span></div>
-              <div class="letter-body">
-                <p class="letter-greeting">Happy 18th, sunshine.</p>
-                <p>You make ordinary days feel like stories worth keeping. I hope this year brings you soft mornings, loud laughter, brave choices, and every beautiful thing you have been quietly wishing for.</p>
-                <p>Keep being kind, hilarious, bright, and completely yourself. I’ll be right here for every plot twist, questionable decision, and dream you decide to chase next.</p>
-                <p class="letter-signoff">Always rooting for you,<br /><span>adi <span aria-hidden="true">♡</span></span></p>
-              </div>
-            </div>
-            <button class="text-button restart-button" type="button" data-go-to="1">read it again from the beginning ↺</button>
+    <section id="letter" class="reveal">
+      <div class="section-head">
+        <span class="kicker">04 · from the heart</span>
+        <h2>A little letter for your next chapter <span class="section-number">✦</span></h2>
+      </div>
+      <div class="letter-wrap">
+        <article class="letter-card">
+          <h3>Dear Hiyaa,</h3>
+          <div class="letter-text">
+            <p>Happy 18th birthday Atol..! Honestly, it still feels a bit surreal that you're officially an adult now wowwww.</p>
+            <p>Thank you for always showing up, for checking in, for the honest advice (even when I don't want to hear it), and just for being the realest, kindest person in the room. Watching you grow into the person you are today has been genuinely awesome to see.</p>
           </div>
+          <p class="letter-sign">Always rooting for you, Adi</p>
+        </article>
+      </div>
+    </section>
+  </main>
 
-          <div class="bouquet-wrap reveal reveal-delay">
-            <div class="bouquet-sparkle sparkle-a" aria-hidden="true">✦</div>
-            <div class="bouquet-sparkle sparkle-b" aria-hidden="true">✧</div>
-            <div class="bouquet-sparkle sparkle-c" aria-hidden="true">✦</div>
-            <div class="bouquet-paper" aria-hidden="true"></div>
-            <svg class="sunflower-bouquet" viewBox="0 0 450 520" role="img" aria-labelledby="bouquet-title bouquet-desc">
-              <title id="bouquet-title">A bouquet of sunflowers</title>
-              <desc id="bouquet-desc">Three sunny yellow sunflowers with green leaves wrapped in blush pink paper.</desc>
-              <defs>
-                <g id="sunflower-head">
-                  <g class="petals" fill="#f5bb4f" stroke="#dd9639" stroke-width="2">
-                    <ellipse cx="0" cy="-61" rx="16" ry="43" />
-                    <ellipse cx="0" cy="-61" rx="16" ry="43" transform="rotate(30)" />
-                    <ellipse cx="0" cy="-61" rx="16" ry="43" transform="rotate(60)" />
-                    <ellipse cx="0" cy="-61" rx="16" ry="43" transform="rotate(90)" />
-                    <ellipse cx="0" cy="-61" rx="16" ry="43" transform="rotate(120)" />
-                    <ellipse cx="0" cy="-61" rx="16" ry="43" transform="rotate(150)" />
-                    <ellipse cx="0" cy="-61" rx="16" ry="43" transform="rotate(180)" />
-                    <ellipse cx="0" cy="-61" rx="16" ry="43" transform="rotate(210)" />
-                    <ellipse cx="0" cy="-61" rx="16" ry="43" transform="rotate(240)" />
-                    <ellipse cx="0" cy="-61" rx="16" ry="43" transform="rotate(270)" />
-                    <ellipse cx="0" cy="-61" rx="16" ry="43" transform="rotate(300)" />
-                    <ellipse cx="0" cy="-61" rx="16" ry="43" transform="rotate(330)" />
-                  </g>
-                  <circle class="sunflower-center" r="31" fill="#704c3a" stroke="#59372e" stroke-width="4" />
-                  <circle class="sunflower-center-shine" cx="-10" cy="-10" r="5" fill="#b97d4a" />
-                </g>
-              </defs>
-              <path class="stem stem-back" d="M233 408 C238 320 210 252 174 162" />
-              <path class="stem stem-middle" d="M240 411 C241 300 248 244 255 104" />
-              <path class="stem stem-front" d="M247 417 C275 324 310 277 337 196" />
-              <path class="leaf leaf-one" d="M220 309 C172 300 143 326 158 355 C184 354 207 337 220 309Z" />
-              <path class="leaf leaf-two" d="M221 258 C178 239 147 251 147 277 C171 291 200 284 221 258Z" />
-              <path class="leaf leaf-three" d="M266 275 C303 246 333 248 339 272 C317 294 290 296 266 275Z" />
-              <path class="leaf leaf-four" d="M276 344 C327 319 359 329 356 357 C326 370 299 363 276 344Z" />
-              <path class="leaf leaf-five" d="M231 355 C188 346 163 361 170 386 C198 391 219 377 231 355Z" />
-              <g class="flower flower-back" transform="translate(174 151) rotate(-15) scale(.76)"><use href="#sunflower-head" /></g>
-              <g class="flower flower-middle" transform="translate(255 91) scale(.92)"><use href="#sunflower-head" /></g>
-              <g class="flower flower-front" transform="translate(337 186) rotate(16) scale(.72)"><use href="#sunflower-head" /></g>
-              <path class="paper-fold paper-fold-left" d="M92 350 L225 410 L175 511 L51 431Z" />
-              <path class="paper-fold paper-fold-right" d="M225 410 L370 350 L403 431 L275 511Z" />
-              <path class="paper-ribbon" d="M212 401 L244 409 L232 510 L200 500Z" />
-              <path class="paper-glow" d="M112 382 L225 430 L175 486 L81 426Z" />
-            </svg>
-            <p class="bouquet-caption">for the girl who makes<br /><em>everything brighter</em></p>
-          </div>
-        </div>
-        <footer class="footer page-shell"><div class="footer-line"></div><p>Made with way too much effort &amp; appreciation for Hiyaa <span aria-hidden="true">•</span> 2026</p></footer>
-      </section>
-    </main>
+  <footer>Made with way too much effort &amp; appreciation for Hiyaa <span>•</span> 2026</footer>
 
-    <script src="script.js?v=18"></script>
-  </body>
+  <script src="script.js"></script>
+</body>
 </html>
