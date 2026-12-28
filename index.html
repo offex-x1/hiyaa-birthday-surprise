@@ -9,54 +9,67 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div id="openingCurtain" class="opening-curtain" aria-label="Birthday surprise introduction">
+    <div class="opening-glow opening-glow-one"></div>
+    <div class="opening-glow opening-glow-two"></div>
+    <div class="opening-inner">
+      <span class="opening-badge">for Hiyaa · from Adi ✦</span>
+      <div class="opening-moon" aria-hidden="true">♡</div>
+      <h1>A tiny birthday world<br><em>just for you</em></h1>
+      <p>Five little pages. One very loved birthday girl.</p>
+      <button id="beginSurprise" class="btn btn-primary">Open the first page <span aria-hidden="true">→</span></button>
+      <span class="opening-hint">tap gently · magic loading</span>
+    </div>
+  </div>
+
   <div id="confetti-layer" aria-hidden="true"></div>
 
   <header class="site-nav">
-    <a class="brand" href="#home" aria-label="Back to the birthday home page">
+    <a class="brand" href="#page-1" aria-label="Back to the birthday home page">
       <span class="brand-mark">H</span>
       <span>for Hiyaa, with love</span>
     </a>
-    <span class="nav-note">a tiny birthday world ✦</span>
+    <div class="journey-status" aria-live="polite">
+      <span id="pageCounter">page 1 of 5</span>
+      <div class="journey-dots" aria-hidden="true">
+        <i class="journey-dot is-current"></i><i class="journey-dot"></i><i class="journey-dot"></i><i class="journey-dot"></i><i class="journey-dot"></i>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <section class="hero" id="home">
+  <main id="journey">
+    <section class="page page-hero is-active" id="page-1" data-page="1">
       <div class="hero-grid">
-        <div class="hero-copy reveal">
+        <div class="hero-copy reveal-on-page">
           <span class="eyebrow">A little surprise from Adi</span>
-          <h1>Happy Birthday, <em>Hiyaa!!</em></h1>
+          <h2>Happy Birthday, <em>Hiyaa!!</em></h2>
           <p class="hero-sub">To my favourite human, unpaid therapist, and partner in crime.</p>
           <div class="button-row">
             <span class="badge">Level 18 Unlocked</span>
-            <button class="btn btn-primary" data-scroll="#scratch">Open Your Surprise <span aria-hidden="true">↘</span></button>
+            <button class="btn btn-primary" data-next="2">Open Your Surprise <span aria-hidden="true">↘</span></button>
           </div>
+          <p class="page-whisper">click by click, a little more love unlocks ✦</p>
         </div>
-        <div class="hero-aside reveal">
+        <div class="hero-aside reveal-on-page">
           <div class="hero-orbit" aria-hidden="true">
-            <span class="hero-sparkle sparkle-a">✦</span>
-            <span class="hero-sparkle sparkle-b">✧</span>
-            <span class="hero-sparkle sparkle-c">✦</span>
+            <span class="hero-sparkle sparkle-a">✦</span><span class="hero-sparkle sparkle-b">✧</span><span class="hero-sparkle sparkle-c">✦</span>
             <span class="hero-sticker">bestie era ✨</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="scratch" class="reveal">
+    <section class="page" id="page-2" data-page="2">
       <div class="section-head">
-        <span class="kicker">01 · a tiny secret</span>
+        <span class="kicker">page 02 · a tiny secret</span>
         <h2>Scratch for a birthday plot twist <span class="section-number">♡</span></h2>
-        <p>Use your finger on mobile or your mouse on desktop. There is a very important message hiding underneath all that sparkle.</p>
+        <p>Each little page unlocks the next one. Reveal the card first, then tap the button to open your memory page.</p>
       </div>
       <div class="soft-panel scratch-layout">
         <div class="scratch-instructions">
           <h3>A golden little card</h3>
-          <p>Reveal at least 60% of the foil to unlock the extra birthday magic. No pressure though — the button is here if your nails need a break.</p>
-          <ul class="tip-list">
-            <li>Rub in little circles</li>
-            <li>Keep going until the card celebrates</li>
-            <li>Prepare for a very Adi message</li>
-          </ul>
+          <p>Use your finger on mobile or your mouse on desktop. Reveal at least 60% of the foil for a soft sparkle burst.</p>
+          <ul class="tip-list"><li>Rub in little circles</li><li>Keep going until the card celebrates</li><li>Then unlock the next little world</li></ul>
         </div>
         <div class="scratch-card-shell">
           <div class="scratch-card" id="scratchCard">
@@ -66,112 +79,74 @@
             </div>
             <canvas id="scratchCanvas" class="scratch-canvas" aria-label="Scratch this birthday card to reveal a hidden message"></canvas>
           </div>
-          <div class="scratch-foot">
-            <p id="scratchStatus" class="scratch-status">0% revealed — your turn ✨</p>
-            <button id="revealButton" class="btn btn-secondary btn-small">Reveal Automatically</button>
-          </div>
+          <div class="scratch-foot"><p id="scratchStatus" class="scratch-status">0% revealed — your turn ✨</p><button id="revealButton" class="btn btn-secondary btn-small">Reveal Automatically</button></div>
+          <button id="unlockMemory" class="btn btn-primary unlock-button" data-next="3" disabled>Unlock the memories <span aria-hidden="true">→</span></button>
         </div>
       </div>
     </section>
 
-    <section id="memories" class="reveal">
+    <section class="page" id="page-3" data-page="3">
       <div class="section-head">
-        <span class="kicker">02 · little memories</span>
-        <h2>Six polaroids of your main-character energy <span class="section-number">✦</span></h2>
-        <p>A scrapbook corner for the face, the fits, the chaos, and every version of you that deserves a tiny gold star.</p>
+        <span class="kicker">page 03 · little memories</span>
+        <h2>Six sweet snapshots of you <span class="section-number">✦</span></h2>
+        <p>I changed the first caption to something softer: <span class="warm-inline">your smile = instant sunshine ✨</span></p>
       </div>
-      <div class="gallery-grid" aria-label="Polaroid memory gallery">
-        <article class="polaroid" style="--tilt:-3deg">
-          <span class="polaroid-tape" aria-hidden="true"></span>
-          <div class="mock-photo" style="--photo-bg:linear-gradient(145deg,#efd6cf,#c7d7da)"><span class="photo-monogram">H</span><span class="photo-glint">✦</span></div>
-          <p class="polaroid-caption">our kind of chaos ✨</p>
-        </article>
-        <article class="polaroid" style="--tilt:2.5deg">
-          <span class="polaroid-tape" aria-hidden="true"></span>
-          <div class="mock-photo" style="--photo-bg:linear-gradient(145deg,#d4c5e5,#f4d0c8)"><span class="photo-monogram">H</span><span class="photo-glint">♡</span></div>
-          <p class="polaroid-caption">main-character energy 💕</p>
-        </article>
-        <article class="polaroid" style="--tilt:-1.5deg">
-          <span class="polaroid-tape" aria-hidden="true"></span>
-          <div class="mock-photo" style="--photo-bg:linear-gradient(145deg,#efc9a8,#edbfc8)"><span class="photo-monogram">H</span><span class="photo-glint">✧</span></div>
-          <p class="polaroid-caption">too pretty, too iconic</p>
-        </article>
-        <article class="polaroid" style="--tilt:3deg">
-          <span class="polaroid-tape" aria-hidden="true"></span>
-          <div class="mock-photo" style="--photo-bg:linear-gradient(145deg,#c9dfd3,#f4e2b9)"><span class="photo-monogram">H</span><span class="photo-glint">✦</span></div>
-          <p class="polaroid-caption">a little sparkle, always</p>
-        </article>
-        <article class="polaroid" style="--tilt:-2.5deg">
-          <span class="polaroid-tape" aria-hidden="true"></span>
-          <div class="mock-photo" style="--photo-bg:linear-gradient(145deg,#f5d1bc,#d8c7e5)"><span class="photo-monogram">H</span><span class="photo-glint">♡</span></div>
-          <p class="polaroid-caption">forever my favourite face</p>
-        </article>
-        <article class="polaroid" style="--tilt:1.5deg">
-          <span class="polaroid-tape" aria-hidden="true"></span>
-          <div class="mock-photo" style="--photo-bg:linear-gradient(145deg,#d1c5e6,#f1c9ca)"><span class="photo-monogram">H</span><span class="photo-glint">✧</span></div>
-          <p class="polaroid-caption">one moment, a thousand memories</p>
-        </article>
+      <div class="gallery-grid" id="galleryGrid" aria-label="Polaroid memory gallery">
+        <article class="polaroid" style="--tilt:-3deg"><span class="polaroid-tape" aria-hidden="true"></span><div class="mock-photo"><img class="gallery-photo" alt="Hiyaa memory one"><div class="photo-placeholder">H<span>01</span></div><span class="photo-glint">✦</span></div><p class="polaroid-caption">your smile = instant sunshine ✨</p></article>
+        <article class="polaroid" style="--tilt:2.5deg"><span class="polaroid-tape" aria-hidden="true"></span><div class="mock-photo"><img class="gallery-photo" alt="Hiyaa memory two"><div class="photo-placeholder">H<span>02</span></div><span class="photo-glint">♡</span></div><p class="polaroid-caption">main-character energy 💕</p></article>
+        <article class="polaroid" style="--tilt:-1.5deg"><span class="polaroid-tape" aria-hidden="true"></span><div class="mock-photo"><img class="gallery-photo" alt="Hiyaa memory three"><div class="photo-placeholder">H<span>03</span></div><span class="photo-glint">✧</span></div><p class="polaroid-caption">too pretty, too iconic</p></article>
+        <article class="polaroid" style="--tilt:3deg"><span class="polaroid-tape" aria-hidden="true"></span><div class="mock-photo"><img class="gallery-photo" alt="Hiyaa memory four"><div class="photo-placeholder">H<span>04</span></div><span class="photo-glint">✦</span></div><p class="polaroid-caption">a little sparkle, always</p></article>
+        <article class="polaroid" style="--tilt:-2.5deg"><span class="polaroid-tape" aria-hidden="true"></span><div class="mock-photo"><img class="gallery-photo" alt="Hiyaa memory five"><div class="photo-placeholder">H<span>05</span></div><span class="photo-glint">♡</span></div><p class="polaroid-caption">forever my favourite face</p></article>
+        <article class="polaroid" style="--tilt:1.5deg"><span class="polaroid-tape" aria-hidden="true"></span><div class="mock-photo"><img class="gallery-photo" alt="Hiyaa memory six"><div class="photo-placeholder">H<span>06</span></div><span class="photo-glint">✧</span></div><p class="polaroid-caption">one moment, a thousand memories</p></article>
       </div>
-      <p class="gallery-note">These six spots are ready for your photos whenever you want to swap them in.</p>
+      <div class="gallery-actions">
+        <label class="file-picker btn btn-secondary btn-small">Add the six photos <input id="galleryUpload" type="file" accept="image/*" multiple></label>
+        <span id="galleryStatus" class="gallery-status">Choose up to six photos to fill the Polaroids on this device.</span>
+      </div>
+      <button class="btn btn-primary unlock-button" data-next="4">Unlock the photo booth <span aria-hidden="true">→</span></button>
     </section>
 
-    <section id="booth" class="reveal">
+    <section class="page" id="page-4" data-page="4">
       <div class="section-head">
-        <span class="kicker">03 · birthday photo booth</span>
+        <span class="kicker">page 04 · birthday photo booth</span>
         <h2>Take a cute one for Adi <span class="section-number">♡</span></h2>
-        <p>Pick a background, allow the camera, take your birthday portrait, and send the finished photo straight from your phone’s share sheet.</p>
+        <p>Pick a background, add an effect, choose a filter, and make a tiny birthday keepsake.</p>
       </div>
       <div class="booth-panel">
-        <div class="booth-stage" id="boothStage">
+        <div class="booth-stage" id="boothStage" data-effect="sparkles">
           <video id="cameraPreview" autoplay playsinline muted></video>
           <img id="boothResult" alt="Your birthday photo booth result">
-          <span class="booth-title">hiyaa’s birthday booth ✦</span>
-          <span class="booth-sticker">♡ ✧ ♡</span>
-          <span class="booth-watermark">FROM ADI · 2026</span>
+          <div class="live-effects" aria-hidden="true"></div>
+          <span class="booth-title">hiyaa’s birthday booth ✦</span><span class="booth-sticker">♡ ✧ ♡</span><span class="booth-watermark">FROM ADI · 2026</span>
         </div>
         <div class="booth-controls">
-          <h3>Choose your mood</h3>
-          <p>Soft blush, dreamy lavender, fresh mint, or a tiny sunset moment?</p>
+          <h3>Make it yours</h3>
+          <p class="control-label">Backgrounds</p>
           <div class="background-picker" aria-label="Choose a photo booth background">
-            <button class="bg-swatch bg-blush active" data-bg="blush" aria-label="Blush background"></button>
-            <button class="bg-swatch bg-lavender" data-bg="lavender" aria-label="Lavender background"></button>
-            <button class="bg-swatch bg-mint" data-bg="mint" aria-label="Mint background"></button>
-            <button class="bg-swatch bg-sunset" data-bg="sunset" aria-label="Sunset background"></button>
+            <button class="bg-swatch bg-blush active" data-bg="blush" aria-label="Blush background"></button><button class="bg-swatch bg-lavender" data-bg="lavender" aria-label="Lavender background"></button><button class="bg-swatch bg-mint" data-bg="mint" aria-label="Mint background"></button><button class="bg-swatch bg-sunset" data-bg="sunset" aria-label="Sunset background"></button><button class="bg-swatch bg-sky" data-bg="sky" aria-label="Sky background"></button><button class="bg-swatch bg-berry" data-bg="berry" aria-label="Berry background"></button>
           </div>
-          <div class="booth-actions">
-            <button id="startCamera" class="btn btn-primary btn-small">Start Camera</button>
-            <button id="capturePhoto" class="btn btn-secondary btn-small" disabled>Take Photo</button>
-            <button id="retakePhoto" class="btn btn-secondary btn-small" hidden>Retake</button>
-            <button id="downloadPhoto" class="btn btn-secondary btn-small" hidden>Download</button>
-            <button id="sharePhoto" class="btn btn-primary btn-small" hidden>Send to Adi ↗</button>
-          </div>
+          <p class="control-label">Live effects</p>
+          <div class="choice-row"><button class="choice-chip is-selected" data-effect="sparkles">✦ Sparkles</button><button class="choice-chip" data-effect="hearts">♡ Hearts</button><button class="choice-chip" data-effect="confetti">✧ Confetti</button><button class="choice-chip" data-effect="none">No effect</button></div>
+          <p class="control-label">Filters</p>
+          <div class="choice-row"><button class="filter-chip is-selected" data-filter="none">Natural</button><button class="filter-chip" data-filter="warm">Warm</button><button class="filter-chip" data-filter="dreamy">Dreamy</button><button class="filter-chip" data-filter="rose">Rose</button><button class="filter-chip" data-filter="mono">Mono</button></div>
+          <div class="booth-actions"><button id="startCamera" class="btn btn-primary btn-small">Start Camera</button><button id="capturePhoto" class="btn btn-secondary btn-small" disabled>Take Photo</button><button id="retakePhoto" class="btn btn-secondary btn-small" hidden>Retake</button><button id="downloadPhoto" class="btn btn-secondary btn-small" hidden>Download</button><button id="sharePhoto" class="btn btn-primary btn-small" hidden>Send to Adi ↗</button></div>
           <p id="boothStatus" class="booth-status" role="status">Start the camera when you’re ready ✨</p>
-          <div class="share-note">On mobile, “Send to Adi” opens the normal share sheet so she can send the photo through WhatsApp, Instagram, Messages, or email.</div>
+          <div class="share-note">On mobile, Send to Adi opens the normal share sheet for WhatsApp, Instagram, Messages, or email.</div>
         </div>
       </div>
       <canvas id="boothCanvas" hidden></canvas>
+      <button class="btn btn-primary unlock-button" data-next="5">Unlock the letter <span aria-hidden="true">→</span></button>
     </section>
 
-    <section id="letter" class="reveal">
-      <div class="section-head">
-        <span class="kicker">04 · from the heart</span>
-        <h2>A little letter for your next chapter <span class="section-number">✦</span></h2>
-      </div>
-      <div class="letter-wrap">
-        <article class="letter-card">
-          <h3>Dear Hiyaa,</h3>
-          <div class="letter-text">
-            <p>Happy 18th birthday Atol..! Honestly, it still feels a bit surreal that you're officially an adult now wowwww.</p>
-            <p>Thank you for always showing up, for checking in, for the honest advice (even when I don't want to hear it), and just for being the realest, kindest person in the room. Watching you grow into the person you are today has been genuinely awesome to see.</p>
-          </div>
-          <p class="letter-sign">Always rooting for you, Adi</p>
-        </article>
-      </div>
+    <section class="page" id="page-5" data-page="5">
+      <div class="section-head"><span class="kicker">page 05 · from the heart</span><h2>A little letter for your next chapter <span class="section-number">✦</span></h2></div>
+      <div class="letter-wrap"><article class="letter-card"><h3>Dear Hiyaa,</h3><div class="letter-text"><p>Happy 18th birthday Atol..! Honestly, it still feels a bit surreal that you're officially an adult now wowwww.</p><p>Thank you for always showing up, for checking in, for the honest advice (even when I don't want to hear it), and just for being the realest, kindest person in the room. Watching you grow into the person you are today has been genuinely awesome to see.</p></div><p class="letter-sign">Always rooting for you, Adi</p></article></div>
+      <p class="final-whisper">You made it to the last page. Now go have the best birthday ever ✦</p>
+      <button class="btn btn-secondary unlock-button" data-next="1">Replay the birthday journey ↺</button>
     </section>
   </main>
 
   <footer>Made with way too much effort &amp; appreciation for Hiyaa <span>•</span> 2026</footer>
-
   <script src="script.js"></script>
 </body>
 </html>
