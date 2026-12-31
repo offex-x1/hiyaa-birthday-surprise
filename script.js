@@ -161,3 +161,202 @@ function retakePhoto() { boothResult.style.display='none'; if(cameraStream) came
 function downloadPhoto() { if(!lastPhotoUrl) return; const link=document.createElement('a'); link.href=lastPhotoUrl; link.download='hiyaa-birthday-photo.png'; link.click(); setBoothStatus('Saved to your downloads ✨'); }
 async function sharePhoto() { if(!lastPhotoUrl) return; const response=await fetch(lastPhotoUrl); const blob=await response.blob(); const file=new File([blob],'hiyaa-birthday-photo.png',{type:'image/png'}); try { if(navigator.canShare?.({files:[file]})) { await navigator.share({title:'Hiyaa’s birthday photo ✨',text:'A little birthday photo from Adi',files:[file]}); setBoothStatus('Shared — birthday mission accomplished ✨'); } else if(navigator.share) await navigator.share({title:'Hiyaa’s birthday photo ✨',text:'A little birthday photo from Adi'}); else { downloadPhoto(); setBoothStatus('Download it, then send it to Adi ✨'); } } catch(error) { if(error.name!=='AbortError') setBoothStatus('Download the photo and send it wherever you like ✨'); } }
 startCameraButton?.addEventListener('click',startCamera); captureButton?.addEventListener('click',capturePhoto); retakeButton?.addEventListener('click',retakePhoto); downloadButton?.addEventListener('click',downloadPhoto); shareButton?.addEventListener('click',sharePhoto); window.addEventListener('beforeunload',() => cameraStream?.getTracks().forEach((track) => track.stop()));
+
+// Memory Match game — to use your own photos, set image to a file in this folder (e.g. image: 'IMG-20261212-WA0024.jpg').
+const MEMORY_PAIRS = [
+  { key: 'cake', label: 'Birthday cake', icon: 'cake', image: '' },
+  { key: 'heart', label: 'Bestie heart', icon: 'heart', image: '' },
+  { key: 'camera', label: 'Photo booth', icon: 'camera', image: '' },
+  { key: 'gift', label: 'Surprise gift', icon: 'gift', image: '' },
+  { key: 'sparkle', label: 'Birthday sparkle', icon: 'sparkle', image: '' },
+];
+const MEMORY_SPARKLE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.2 7.2 7.2 2.2-7.2 2.2L12 21.4l-2.2-7.2L2.6 12l7.2-2.2z"/></svg>';
+const MEMORY_ICONS = {
+  cake: '<path d="M4.5 20.5h15"/><rect x="6.5" y="11.4" width="11" height="4.2" rx="1.2"/><rect x="4.5" y="15.2" width="15" height="4.2" rx="1.4"/><path d="M9.5 11.4V7.4M14.5 11.4V7.4"/><circle cx="9.5" cy="6.1" r="1"/><circle cx="14.5" cy="6.1" r="1"/>',
+  heart: '<path d="M12 20.3S4.6 15.7 4.6 10.4A4.2 4.2 0 0 1 12 7.5a4.2 4.2 0 0 1 7.4 2.9c0 5.3-7.4 9.9-7.4 9.9z"/>',
+  camera: '<rect x="3" y="7.4" width="18" height="12.8" rx="2.4"/><path d="M8.6 7.4l1.3-2.2h4.2l1.3 2.2"/><circle cx="12" cy="13.6" r="3.4"/><circle cx="17.6" cy="10.4" r=".7" fill="currentColor" stroke="none"/>',
+  gift: '<rect x="4" y="10.8" width="16" height="9.4" rx="1.4"/><rect x="3" y="7.4" width="18" height="3.4" rx="1.2"/><path d="M12 7.4v12.8"/><path d="M12 7.4c-1.7 0-3.4-.7-3.4-2.1S10.1 3.9 12 7.4zM12 7.4c1.7 0 3.4-.7 3.4-2.1S13.9 3.9 12 7.4z"/>',
+  sparkle: '<path d="M12 3.2l1.9 5.9 5.9 1.9-5.9 1.9L12 18.8l-1.9-5.9L4.2 11l5.9-1.9z"/><path d="M18.6 3.6v3M17.1 5.1h3"/>',
+};
+
+const memoryGrid = $('#memoryGrid');
+const memoryMovesEl = $('#memoryMoves');
+const memoryPairsEl = $('#memoryPairs');
+const memoryStatusEl = $('#memoryStatus');
+const memoryResetButton = $('#resetMemory');
+const memoryUnlockBanner = $('#memoryUnlock');
+const openBoothButton = $('#openBoothButton');
+const memorySection = $('#memoryGame');
+const boothSection = $('#photoBooth');
+const boothTitle = $('#boothTitle');
+const boothLockWrap = $('#boothLockWrap');
+const boothPanel = $('#boothPanel');
+const boothUnlockedBanner = $('#boothUnlockedBanner');
+const backToGameButton = $('#backToGame');
+const unlockLetterButton = $('#unlockLetter');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const smoothScroll = reducedMotion ? 'auto' : 'smooth';
+
+const memoryState = { firstCard: null, secondCard: null, boardLocked: false, moves: 0, pairsFound: 0, unlocked: false };
+let memoryTimers = [];
+
+function clearMemoryTimers() { memoryTimers.forEach((timer) => window.clearTimeout(timer)); memoryTimers = []; }
+function memoryLater(callback, delay) { memoryTimers.push(window.setTimeout(callback, delay)); }
+function shuffleCards(cards) {
+  const copy = [...cards];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+function findMemoryPair(key) { return MEMORY_PAIRS.find((pair) => pair.key === key); }
+function updateCardLabel(card) {
+  const pair = findMemoryPair(card.dataset.pair);
+  const position = card.dataset.position;
+  if (!pair) return;
+  if (card.classList.contains('is-matched')) card.setAttribute('aria-label', `Card ${position}, ${pair.label}, matched`);
+  else if (card.classList.contains('is-flipped')) card.setAttribute('aria-label', `Card ${position}, ${pair.label}`);
+  else card.setAttribute('aria-label', `Card ${position}, face down`);
+}
+function buildMemoryCard(pair, index) {
+  const card = document.createElement('button');
+  card.type = 'button';
+  card.className = 'memory-card';
+  card.dataset.pair = pair.key;
+  card.dataset.position = String(index + 1);
+
+  const inner = document.createElement('span');
+  inner.className = 'memory-card-inner';
+
+  const back = document.createElement('span');
+  back.className = 'memory-card-face memory-card-back';
+  back.setAttribute('aria-hidden', 'true');
+  const backMark = document.createElement('span');
+  backMark.className = 'memory-back-mark';
+  backMark.innerHTML = MEMORY_SPARKLE_SVG;
+  back.appendChild(backMark);
+
+  const front = document.createElement('span');
+  front.className = 'memory-card-face memory-card-front';
+  front.setAttribute('aria-hidden', 'true');
+
+  const icon = document.createElement('span');
+  icon.className = pair.image ? 'memory-icon memory-icon-photo' : 'memory-icon';
+  if (pair.image) {
+    const photo = document.createElement('img');
+    photo.src = pair.image;
+    photo.alt = '';
+    icon.appendChild(photo);
+  } else {
+    icon.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MEMORY_ICONS[pair.icon] || MEMORY_ICONS.sparkle}</svg>`;
+  }
+
+  const label = document.createElement('span');
+  label.className = 'memory-label';
+  label.textContent = pair.label;
+
+  const sparkles = document.createElement('span');
+  sparkles.className = 'memory-sparkles';
+  sparkles.setAttribute('aria-hidden', 'true');
+  for (let sparkleIndex = 0; sparkleIndex < 3; sparkleIndex += 1) {
+    const sparkle = document.createElement('span');
+    sparkle.innerHTML = MEMORY_SPARKLE_SVG;
+    sparkles.appendChild(sparkle);
+  }
+
+  front.append(icon, label, sparkles);
+  inner.append(back, front);
+  card.appendChild(inner);
+  card.addEventListener('click', () => handleMemoryCardClick(card));
+  updateCardLabel(card);
+  return card;
+}
+function bumpMemoryStat(element) {
+  const stat = element?.closest('.memory-stat');
+  if (!stat) return;
+  stat.classList.remove('is-bumped');
+  void stat.offsetWidth;
+  stat.classList.add('is-bumped');
+}
+function updateMemoryCounters() {
+  if (memoryMovesEl) memoryMovesEl.textContent = String(memoryState.moves);
+  if (memoryPairsEl) memoryPairsEl.textContent = `${memoryState.pairsFound} / ${MEMORY_PAIRS.length}`;
+}
+function dealMemoryBoard(statusText = 'Tap two cards to find a matching pair ✦') {
+  if (!memoryGrid) return;
+  clearMemoryTimers();
+  memoryState.firstCard = null; memoryState.secondCard = null; memoryState.boardLocked = false;
+  memoryState.moves = 0; memoryState.pairsFound = 0;
+  memoryGrid.style.setProperty('--memory-columns', String(Math.min(MEMORY_PAIRS.length, 5)));
+  const deck = shuffleCards(MEMORY_PAIRS.flatMap((pair) => [pair, pair]));
+  memoryGrid.replaceChildren(...deck.map(buildMemoryCard));
+  memoryUnlockBanner?.setAttribute('hidden', '');
+  updateMemoryCounters();
+  if (memoryStatusEl) memoryStatusEl.textContent = statusText;
+}
+function scrollToBooth() {
+  if (!boothSection) return;
+  boothSection.scrollIntoView({ behavior: smoothScroll, block: 'start' });
+  boothTitle?.focus({ preventScroll: true });
+}
+function unlockPhotoBoothReward() {
+  burstConfetti(42);
+  if (memoryStatusEl) memoryStatusEl.textContent = 'You unlocked the Photo Booth! ✦';
+  memoryUnlockBanner?.removeAttribute('hidden');
+  if (memoryState.unlocked) return;
+  memoryState.unlocked = true;
+  boothLockWrap?.classList.remove('is-locked');
+  if (boothPanel) { boothPanel.inert = false; boothPanel.removeAttribute('inert'); }
+  if (startCameraButton) startCameraButton.disabled = false;
+  if (boothUnlockedBanner) boothUnlockedBanner.removeAttribute('hidden');
+  if (unlockLetterButton) unlockLetterButton.disabled = false;
+  window.setTimeout(scrollToBooth, 1600);
+}
+function handleMemoryCardClick(card) {
+  if (!memoryGrid || memoryState.boardLocked) return;
+  if (card.classList.contains('is-flipped') || card.classList.contains('is-matched')) return;
+  if (card === memoryState.firstCard) return;
+
+  card.classList.add('is-flipped');
+  updateCardLabel(card);
+
+  if (!memoryState.firstCard) { memoryState.firstCard = card; return; }
+
+  memoryState.secondCard = card;
+  memoryState.moves += 1;
+  updateMemoryCounters();
+  bumpMemoryStat(memoryMovesEl);
+  memoryState.boardLocked = true;
+
+  const first = memoryState.firstCard;
+  const second = memoryState.secondCard;
+
+  if (first.dataset.pair === second.dataset.pair) {
+    memoryLater(() => {
+      [first, second].forEach((matchedCard) => { matchedCard.classList.add('is-matched'); updateCardLabel(matchedCard); });
+      memoryState.pairsFound += 1;
+      memoryState.firstCard = null; memoryState.secondCard = null; memoryState.boardLocked = false;
+      updateMemoryCounters();
+      bumpMemoryStat(memoryPairsEl);
+      const pair = findMemoryPair(first.dataset.pair);
+      if (memoryStatusEl) memoryStatusEl.textContent = `${pair ? pair.label : 'Pair'} found! ✦`;
+      if (memoryState.pairsFound === MEMORY_PAIRS.length) unlockPhotoBoothReward();
+    }, 460);
+    return;
+  }
+
+  [first, second].forEach((wrongCard) => wrongCard.classList.add('is-wrong'));
+  if (memoryStatusEl) memoryStatusEl.textContent = 'Not quite — try again ♡';
+  memoryLater(() => {
+    [first, second].forEach((wrongCard) => { wrongCard.classList.remove('is-flipped', 'is-wrong'); updateCardLabel(wrongCard); });
+    memoryState.firstCard = null; memoryState.secondCard = null; memoryState.boardLocked = false;
+  }, 950);
+}
+
+memoryResetButton?.addEventListener('click', () => dealMemoryBoard('Fresh cards — find all five pairs ✦'));
+openBoothButton?.addEventListener('click', scrollToBooth);
+backToGameButton?.addEventListener('click', () => {
+  memorySection?.scrollIntoView({ behavior: smoothScroll, block: 'start' });
+});
+dealMemoryBoard();
