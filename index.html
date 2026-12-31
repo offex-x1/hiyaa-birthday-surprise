@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#fff8f1">
   <meta name="description" content="A tiny birthday world made by Adi for Hiyaa.">
   <title>Happy Birthday, Hiyaa!! ✦</title>
-  <link rel="stylesheet" href="styles.css?v=cc1a5195">
+  <link rel="stylesheet" href="styles.css?v=memmatch4">
 </head>
 <body>
   <div id="openingCurtain" class="opening-curtain" aria-label="Birthday surprise introduction">
@@ -103,16 +103,47 @@
         <label class="file-picker btn btn-secondary btn-small">Add the six photos <input id="galleryUpload" type="file" accept="image/*" multiple></label>
         <span id="galleryStatus" class="gallery-status">Choose up to six photos to fill the Polaroids on this device.</span>
       </div>
-      <button class="btn btn-primary unlock-button" data-next="4">Unlock the photo booth <span aria-hidden="true">→</span></button>
+      <button class="btn btn-primary unlock-button" data-next="4">Play the memory match <span aria-hidden="true">→</span></button>
     </section>
 
     <section class="page" id="page-4" data-page="4">
       <div class="section-head">
-        <span class="kicker">page 04 · birthday photo booth</span>
-        <h2>Take a cute one for Adi <span class="section-number">♡</span></h2>
-        <p>Pick a background, add an effect, choose a filter, and make a tiny birthday keepsake.</p>
+        <span class="kicker">page 04 · a little game first</span>
+        <h2>Memory Match <span class="section-number">✦</span></h2>
+        <p>Flip two cards at a time to find each pair. Match all five pairs and your Birthday Photo Booth unlocks right below.</p>
       </div>
-      <div class="booth-panel">
+
+      <section class="memory-section" id="memoryGame" aria-label="Memory Match game">
+        <div class="memory-panel">
+          <div class="memory-toolbar">
+            <div class="memory-stats">
+              <span class="memory-stat">Moves <b id="memoryMoves">0</b></span>
+              <span class="memory-stat memory-stat-gold">Pairs Found <b id="memoryPairs">0 / 5</b></span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-small" id="resetMemory">Reset <span aria-hidden="true">↺</span></button>
+          </div>
+          <div class="memory-grid" id="memoryGrid" role="group" aria-label="Face-down memory cards"></div>
+          <p class="memory-status" id="memoryStatus" role="status" aria-live="polite">Tap two cards to find a matching pair ✦</p>
+        </div>
+        <div class="memory-unlock" id="memoryUnlock" hidden>
+          <span class="memory-unlock-mark" aria-hidden="true">✦</span>
+          <div class="memory-unlock-copy">
+            <strong>You unlocked the Photo Booth!</strong>
+            <p>Scroll down — your birthday booth is ready for you.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-small" id="openBoothButton">Take me there <span aria-hidden="true">↓</span></button>
+        </div>
+      </section>
+
+      <section class="booth-section" id="photoBooth" aria-labelledby="boothTitle">
+        <div class="section-head booth-head">
+          <span class="kicker">your reward · birthday photo booth</span>
+          <h2 id="boothTitle" tabindex="-1">Take a cute one for Adi <span class="section-number">♡</span></h2>
+          <p>Pick a background, add an effect, choose a filter, and make a tiny birthday keepsake.</p>
+        </div>
+        <p class="booth-unlocked-banner" id="boothUnlockedBanner" hidden><span aria-hidden="true">✦</span> You unlocked the Photo Booth!</p>
+        <div class="booth-lock-wrap is-locked" id="boothLockWrap">
+      <div class="booth-panel" id="boothPanel" inert>
         <div class="booth-stage" id="boothStage" data-effect="sparkles">
           <video id="cameraPreview" autoplay playsinline muted></video>
           <img id="boothResult" alt="Your birthday photo booth result">
@@ -129,13 +160,25 @@
           <div class="choice-row"><button class="choice-chip is-selected" data-effect="sparkles">✦ Sparkles</button><button class="choice-chip" data-effect="hearts">♡ Hearts</button><button class="choice-chip" data-effect="confetti">✧ Confetti</button><button class="choice-chip" data-effect="none">No effect</button></div>
           <p class="control-label">Filters</p>
           <div class="choice-row"><button class="filter-chip is-selected" data-filter="none">Natural</button><button class="filter-chip" data-filter="warm">Warm</button><button class="filter-chip" data-filter="dreamy">Dreamy</button><button class="filter-chip" data-filter="rose">Rose</button><button class="filter-chip" data-filter="mono">Mono</button></div>
-          <div class="booth-actions"><button id="startCamera" class="btn btn-primary btn-small">Start Camera</button><button id="capturePhoto" class="btn btn-secondary btn-small" disabled>Take Photo</button><button id="retakePhoto" class="btn btn-secondary btn-small" hidden>Retake</button><button id="downloadPhoto" class="btn btn-secondary btn-small" hidden>Download</button><button id="sharePhoto" class="btn btn-primary btn-small" hidden>Send to Adi ↗</button></div>
+          <div class="booth-actions"><button id="startCamera" class="btn btn-primary btn-small" disabled>Start Camera</button><button id="capturePhoto" class="btn btn-secondary btn-small" disabled>Take Photo</button><button id="retakePhoto" class="btn btn-secondary btn-small" hidden>Retake</button><button id="downloadPhoto" class="btn btn-secondary btn-small" hidden>Download</button><button id="sharePhoto" class="btn btn-primary btn-small" hidden>Send to Adi ↗</button></div>
           <p id="boothStatus" class="booth-status" role="status">Start the camera when you’re ready ✨</p>
           <div class="share-note">On mobile, Send to Adi opens the normal share sheet for WhatsApp, Instagram, Messages, or email.</div>
         </div>
       </div>
+          <div class="booth-lock" id="boothLock">
+            <div class="booth-lock-card">
+              <span class="booth-lock-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.6"/><path d="M8.2 10.5V8.2a3.8 3.8 0 0 1 7.6 0v2.3"/><path d="M12 14.4v2.2"/></svg>
+              </span>
+              <h3>Photo Booth locked</h3>
+              <p>Match all cards to unlock your Birthday Photo Booth!</p>
+              <button type="button" class="btn btn-secondary btn-small" id="backToGame">Back to the cards <span aria-hidden="true">↑</span></button>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-primary unlock-button" id="unlockLetter" data-next="5" disabled>Unlock the letter <span aria-hidden="true">→</span></button>
+      </section>
       <canvas id="boothCanvas" hidden></canvas>
-      <button class="btn btn-primary unlock-button" data-next="5">Unlock the letter <span aria-hidden="true">→</span></button>
     </section>
 
     <section class="page" id="page-5" data-page="5">
@@ -147,6 +190,6 @@
   </main>
 
   <footer>Made with way too much effort &amp; appreciation for Hiyaa <span>•</span> 2026</footer>
-  <script src="script.js?v=cc1a5195"></script>
+  <script src="script.js?v=memmatch4"></script>
 </body>
 </html>
